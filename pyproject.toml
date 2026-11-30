@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mlipval"
+version = "0.0.1"
+description = "Does force RMSE predict glass structure? Fine-tuned vs from-scratch MACE on amorphous SiO2"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.26", "ase>=3.23"]
+
+# torch and mace-torch are deliberately not locked yet: the wheel has to match
+# the PARAM Brahma driver/CUDA and still support Volta (sm_70). Add them as an
+# optional "ml" extra once the week-1 cluster check is done.
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-p no:cacheprovider"

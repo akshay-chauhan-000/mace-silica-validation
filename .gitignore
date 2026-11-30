@@ -1,0 +1,16 @@
+__pycache__/
+*.egg-info/
+.venv/
+.pytest_cache/
+
+# downloaded data and anything derived from it
+data/raw/
+
+# results/ keeps summaries only; trajectories and checkpoints stay out
+results/**/*.traj
+results/**/*.xyz
+results/**/*.model
+results/**/*.pt
+
+# relabelled copies of the dataset (scripts/prepare_data.py)
+data/processed/
